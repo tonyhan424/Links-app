@@ -1,125 +1,227 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anthony Han | Connect With Me</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthony Han | Connect</title>
+<style>
+  :root{
+    --bg-0:#0b0d12;
+    --bg-1:#12151c;
+    --card:#161a22;
+    --line:rgba(255,255,255,0.08);
+    --text-1:#f2f3f5;
+    --text-2:#9aa1ad;
+    --accent:#7c9cff;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+    /* To use a background photo: set the url() below, then leave the two
+       radial-gradients and var(--bg-0) after it as a dark overlay so the
+       card and text stay readable. Remove them only if your photo is
+       already dark enough on its own. */
+    background:
+      radial-gradient(600px 400px at 15% -10%, rgba(124,156,255,0.18), transparent 60%),
+      radial-gradient(600px 500px at 110% 10%, rgba(255,122,158,0.12), transparent 55%),
+      linear-gradient(rgba(11,13,18,0.82), rgba(11,13,18,0.88)),
+      url('https://www.trinity.utoronto.ca/wp-content/uploads/2020/02/Trinity_College_Quad-In-Fall-banner.jpg') center/cover no-repeat fixed,
+      var(--bg-0);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:32px 20px;
+    color:var(--text-1);
+  }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+  .card{
+    width:100%;
+    max-width:380px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:36px 28px 28px;
+    text-align:center;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.6);
+  }
 
-        body {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+  .avatar-wrap{
+    width:96px; height:96px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    padding:3px;
+    background:conic-gradient(from 140deg, #7c9cff, #ff7a9e, #ffcf7c, #7c9cff);
+  }
+  .avatar{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    border:3px solid var(--card);
+    background:var(--bg-1);
+  }
 
-        .card {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            width: 90%;
-            max-width: 400px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
+  h1{
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin-bottom:4px;
+  }
+  .tagline{
+    font-size:14px;
+    color:var(--text-2);
+    margin-bottom:28px;
+  }
 
-        .profile-pic {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
+  .links{ display:flex; flex-direction:column; gap:10px; }
 
-        h1 {
-            margin-bottom: 10px;
-            color: #333;
-        }
+  .btn{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:12px 16px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:var(--bg-1);
+    color:var(--text-1);
+    font-size:15px;
+    font-weight:500;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover{
+    transform:translateY(-2px);
+    border-color:rgba(255,255,255,0.18);
+    background:#1b2030;
+  }
+  .btn:active{ transform:translateY(0); }
 
-        p {
-            color: #666;
-            margin-bottom: 25px;
-        }
+  .icon{
+    width:36px; height:36px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .icon svg{ width:19px; height:19px; }
 
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-bottom: 15px;
-            transition: transform 0.2s ease;
-        }
+  .icon.instagram{ background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7); }
+  .icon.linkedin{ background:#0a66c2; }
+  .icon.github{ background:#24292e; }
+  .icon.email{ background:#3a3f4b; }
 
-        .btn:hover {
-            transform: scale(1.03);
-        }
+  .label{ flex:1; text-align:left; }
+  .sub{
+    display:block;
+    font-size:12px;
+    font-weight:400;
+    color:var(--text-2);
+  }
 
-        .instagram {
-            background: #E1306C;
-        }
+  .chevron{ color:var(--text-2); flex-shrink:0; }
 
-        .linkedin {
-            background: #0077B5;
-        }
-    </style>
+  footer{
+    margin-top:26px;
+    font-size:12px;
+    color:var(--text-2);
+    opacity:0.7;
+  }
+
+  .watermark{
+    margin-top:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    font-size:11px;
+    color:var(--text-2);
+    opacity:0.55;
+    letter-spacing:0.01em;
+  }
+  .watermark svg{ width:12px; height:12px; flex-shrink:0; }
+  .watermark b{ color:var(--text-1); font-weight:600; opacity:0.85; }
+</style>
 </head>
 <body>
+  <div class="card">
+    <div class="avatar-wrap">
+      <img class="avatar" src="https://i.imgur.com/51v0Kwu.jpeg" alt="Anthony Han">
+    </div>
+    <h1>Anthony Han</h1>
+    <p class="tagline">CS @ University of Toronto</p>
 
-    <div class="card">
+    <div class="links">
+      <button class="btn" onclick="openApp('instagram://user?username=tonyhan424','https://instagram.com/tonyhan424')">
+        <span class="icon instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+          </svg>
+        </span>
+        <span class="label">Instagram<span class="sub">@tonyhan424</span></span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
 
-        <!-- Optional: Replace with your own photo URL -->
-        https://via.placeholder.com/120
+      <button class="btn" onclick="openApp('linkedin://in/anthony-seungwoo-han','https://www.linkedin.com/in/anthony-seungwoo-han/')">
+        <span class="icon linkedin">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.66 4.78 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21h-4V9z"/></svg>
+        </span>
+        <span class="label">LinkedIn<span class="sub">Anthony Seungwoo Han</span></span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
 
-        <h1>Anthony Han</h1>
-        <p>Select a platform to connect with me</p>
-
-        <button class="btn instagram" onclick="openInstagram()">
-            Instagram
-        </button>
-
-        <button class="btn linkedin" onclick="openLinkedIn()">
-            LinkedIn
-        </button>
-
+      <!-- Example extras — delete if unused -->
+      <!--
+      <button class="btn" onclick="openApp('github://user?username=YOUR_USERNAME','https://github.com/YOUR_USERNAME')">
+        <span class="icon github">
+          <svg viewBox="0 0 24 24" fill="white"><path d="M12 .5C5.73.5.98 5.24.98 11.52c0 5.02 3.26 9.28 7.78 10.78.57.1.78-.25.78-.55v-2.15c-3.16.69-3.83-1.36-3.83-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.15 1.16a10.9 10.9 0 0 1 5.74 0c2.19-1.47 3.15-1.16 3.15-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.35-2.65 5.31-5.18 5.59.41.36.77 1.06.77 2.14v3.17c0 .3.21.66.79.55 4.51-1.5 7.77-5.76 7.77-10.78C23.02 5.24 18.27.5 12 .5z"/></svg>
+        </span>
+        <span class="label">GitHub<span class="sub">@YOUR_USERNAME</span></span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      <a class="btn" href="mailto:you@example.com">
+        <span class="icon email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+        </span>
+        <span class="label">Email<span class="sub">you@example.com</span></span>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+      -->
     </div>
 
-    <script>
-        function openInstagram() {
+    <footer>Tap a link — opens the app if you have it</footer>
+    <p class="watermark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.4 2.4 7.2L12 16.4 5.6 20.8 8 13.6 2 9.2h7.6z"/></svg>
+      Made by <b>Anthony Han</b>
+    </p>
+  </div>
 
-            // Replace with your Instagram username
-            const username = "tonyhan424";
+  <script>
+    // Tries the native app first; falls back to the website only if the
+    // page never lost focus (meaning no app intercepted the deep link).
+    function openApp(appUrl, webUrl) {
+      let handedOff = false;
 
-            window.location.href =
-                "instagram://user?username=" + username;
-
-            setTimeout(() => {
-                window.location.href =
-                    "https://instagram.com/" + username;
-            }, 1000);
+      const onVisibilityChange = () => {
+        if (document.hidden) {
+          handedOff = true;
+          document.removeEventListener('visibilitychange', onVisibilityChange);
         }
+      };
+      document.addEventListener('visibilitychange', onVisibilityChange);
 
-        function openLinkedIn() {
+      window.location.href = appUrl;
 
-            // Replace with your LinkedIn profile URL
-            const linkedinUrl =
-                "https://www.linkedin.com/in/anthony-seungwoo-han/";
-
-            window.location.href = linkedinUrl;
-        }
-    </script>
-
+      setTimeout(() => {
+        if (!handedOff) window.location.href = webUrl;
+      }, 1500);
+    }
+  </script>
 </body>
 </html>
